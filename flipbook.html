@@ -100,17 +100,19 @@
 
     container.innerHTML = "";
 
-    // ✅ Use the correct constructor name for PageFlip
+    // Detect page size from first PDF page
+    const firstCanvas = pages[0].querySelector("canvas");
+
     const flipbook = new St.PageFlip(container, {
-      width: 700,
-      height: 900,
+      width: firstCanvas.width,
+      height: firstCanvas.height,
       size: "stretch",
       maxShadowOpacity: 0.5,
       showCover: true,
       mobileScrollSupport: true,
       useMouseEvents: true,
       autoSize: true
-    });
+  });
 
     flipbook.loadFromHTML(pages);
     console.log("✅ Flipbook loaded successfully!");
